@@ -1,0 +1,209 @@
+select * from FG_entity_type;       Model
+select * from FG_layout_template;   Forms,list,action,function,File Layout,Report
+select * from FG_application;       Application
+select * from FG_mod_rule;          Auth & stage flow
+select * from FG_party;             All entries
+select * from FG_user;              Stores the users
+select * from FG_user_group;        stores the Auth levels
+select * from FG_party_address;     stores the address
+select * from FG_party_contact;     stores the contact
+select * from FG_party_role;        
+select * from FG_group;             stores the created group
+select * from fg_role               product config
+select * from fg_person             General Details (First name, last name)
+select * from FG_PARTY_MEMBER_ROLE  Stores the Roles
+
+select * from fg_permission         product config permission
+select * from fg_role_permission    
+
+select * from FG_SDK_NOTIFICATION_RULE  Notification
+select * from FG_EVENT_NOTIFICATION     Triggered emails are stored
+select * from FG_SDK_DOC_TEMPLATE       Document Template
+select * from fg_product_wf_task_queue  Master Pending
+
+select * from fg_file_upload;      
+select * from fg_file_upload_error;
+
+
+select f1.id,permission_id,role_id from FG_ROLE f1 
+join FG_ROLE_PERMISSION f2 on f1.id=f2.role_id
+where f1.id= 1284;
+
+select f1.status_code,f2.name,f3.type_code from FG_ROLE_PERMISSION f1 
+join FG_ROLE f2 on f2.id=f1.role_id
+join FG_PERMISSION f3 on f3.id=f1.permission_id;
+
+select * from fg_scf_invoice where reference_id in ('INV20230525359811','INV20230525359826');
+select * from fg_product_role where entity_ref_id in ('INV20230525359811','INV20230525359826');
+
+______________________________________________________________________________________________________
+
+select * from TABLE_CODE;
+select * from TABLE_CODE where stage_code='ACCEPTANCE' and status_code='PENDING';
+select * from TABLE_CODE where stage_code='ACCEPTANCE' or status_code='PENDING';
+select * from TABLE_CODE where not stage_code='INITIATION';
+select * from TABLE_CODE where not stage_code='INITIATION' and not status_code='PENDING';
+select * from TABLE_CODE order by reference_id;
+select * from TABLE_CODE order by reference_id asc;
+select * from TABLE_CODE order by stage_code desc;
+desc TABLE_CODE;
+select sub_type_code from TABLE_CODE where template is null GROUP BY sub_type_code;
+select process_id from TABLE_CODE where process_id is null;
+select process_id from TABLE_CODE where process_id is not null;
+select reference_id,place_of_expiry,stage_code,status_code,process_id from TABLE_CODE where process_id is null;
+select reference_id,place_of_expiry,stage_code,status_code,process_id from TABLE_CODE where process_id is not null;
+update FG_TFN_FINANCE_REQ set product_status_code ='Issued' where stage_code='FULLFILMENT' and status_code='APPROVED';
+delete from FG_TFN_FINANCE_REQ where reference_id='TFR20230307232716';
+distinct TABLE_CODE;
+SELECT reference_id,stage_code,status_code FROM TABLE_CODE FETCH NEXT 10 rows only;
+SELECT reference_id,stage_code,status_code FROM TABLE_CODE FETCH NEXT 10 rows with ties;
+select * from TABLE_CODE where status_code in ('PENDING','REJECTED','NEW');
+select * from TABLE_CODE where status_code not in ('PENDING','REJECTED');
+select * from TABLE_CODE where status_code in ('PENDING','REJECTED') and stage_code in ('ACCEPTANCE','INITIATION');
+select * from TABLE_CODE where status_code in (select status_code from TABLE_CODE);
+select amount from TABLE_CODE where amount between 10 and 10000;
+select * from TABLE_CODE where amount not between 1000 and 10000;
+select * from TABLE_CODE where amount between 1000 and 10000 order by reference_id;
+SELECT beneficiary_reference FROM TABLE_CODE WHERE beneficiary_reference LIKE 's_g%';
+select reference_id from TABLE_CODE where exists (select * from TABLE_CODE where stage_code='ACCEPTANCE' and status_code='PENDING');
+select stage_code from TABLE_CODE where exists (select * from TABLE_CODE where stage_code='INITIATION' or status_code='PENDING');
+
+select * from TABLE_CODE where stage_code='INITIATION' and status_code='PENDING' and reference_id='ENT2023022268514';
+select * from TABLE_CODE where stage_code='INITIATION' or status_code='PENDING';
+select * from TABLE_CODE where (stage_code='INITIATION' or status_code='PENDING') and reference_id='ENT2023022268514';
+select * from TABLE_CODE where process_id is not null;
+select stage_code from TABLE_CODE group by stage_code;
+select stage_code,count (stage_code) from TABLE_CODE group by stage_code;
+select distinct stage_code from TABLE_CODE;
+select count (*) from TABLE_CODE;
+select * from TABLE_CODE order by reference_id asc;
+select stage_code,COUNT(*) from TABLE_CODE group by stage_code,status_code having status_code='PENDING';
+select stage_code,status_code from TABLE_CODE where stage_code='ACCEPTANCE' and status_code='APPROVED';
+
+
+select t.stage_code s,t.status_code a from TABLE_CODE t where t.stage_code='ACCEPTANCE' and t.status_code='APPROVED';
+
+select amount from TABLE_CODE where amount between 10 and 10000;
+
+select T.amount from TABLE_CODE T where amount >= 10;
+
+select T.*  from TABLE_CODE t WHERE  T.STAGE_CODE = 'ACCEPTANCE'  AND t.status_code = 'APPROVED' AND
+T.CREATED_ON BETWEEN '01-02-23 6:09:59.000000000 PM'  AND '28-02-23 6:09:59.000000000 PM';
+
+
+select t.stage_code s,t.status_code d,count (*) c from TABLE_CODE t where stage_code='ACCEPTANCE' and status_code='APPROVED' group by stage_code,status_code;
+select amount from TABLE_CODE where amount >= 10;
+
+
+select * from TABLE_CODE where stage_code='ACCEPTANCE' and status_code='APPROVED' and created_on between '13-02-23' and '13-03-23';
+
+SELECT * from FG_INVOICES;
+select * from TABLE_CODE;
+
+
+select reference_id,stage_code,status_code from TABLE_CODE UNION ALL
+select reference_id,stage_code,status_code from FG_INVOICES;
+
+
+SELECT f1.name ,f2.status_code
+FROM FG_ROLE f1
+JOIN FG_ROLE_PERMISSION f2
+ON f1.id = f2.role_id;
+
+select f1.type_code from FG_ROLE f1 join FG_ROLE_PERMISSION f2 on f1.id=f2.permission_id;
+____________________________________________________________________________________________
+
+select f1.id,permission_id,role_id from FG_ROLE f1
+join FG_ROLE_PERMISSION f2 on f1.id=f2.role_id
+where f1.id= 1284;
+
+select f1.status_code,f2.name,f3.type_code from FG_ROLE_PERMISSION f1
+join FG_ROLE f2 on f2.id=f1.role_id
+join FG_PERMISSION f3 on f3.id=f1.permission_id;
+
+========================================================================
+SQL:
+DDL - Create, Drop, Alter, Truncate
+DML - Insert, Update, Delete
+DQL - SELECT
+TCL - Commit, Savepoint, Rollback
+DCL - Grant, Revoke
+
+========================================================================
+
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    FirstName VARCHAR(50),
+    LastName VARCHAR(50),
+    Email VARCHAR(100),
+    PhoneNumber VARCHAR(20),
+    HireDate DATE,
+    JobTitle VARCHAR(100),
+    Department VARCHAR(100),
+    Salary DECIMAL(10, 2),
+    IsActive BOOLEAN
+);
+
+INSERT INTO Employees 
+(EmployeeID, FirstName, LastName, Email, PhoneNumber, HireDate, JobTitle, Department, Salary, IsActive)
+VALUES
+(1, 'John', 'Carter', 'john.carter@example.com', '9876500001', '2020-03-15', 'Software Engineer', 'IT', 82000.00, TRUE),
+(2, 'Emily', 'Dawson', 'emily.dawson@example.com', '9876500002', '2019-07-22', 'HR Manager', 'Human Resources', 92000.00, TRUE),
+(3, 'Michael', 'Reed', 'michael.reed@example.com', '9876500003', '2021-01-08', 'Data Analyst', 'Analytics', 70000.00, TRUE),
+(4, 'Sophia', 'Turner', 'sophia.turner@example.com', '9876500004', '2018-11-30', 'Operations Lead', 'Operations', 88000.00, TRUE),
+(5, 'Daniel', 'Kim', 'daniel.kim@example.com', '9876500005', '2022-05-12', 'Product Manager', 'Product', 105000.00, TRUE),
+(6, 'Olivia', 'Martinez', 'olivia.martinez@example.com', '9876500006', '2017-09-18', 'Accountant', 'Finance', 67000.00, TRUE),
+(7, 'Ethan', 'Brooks', 'ethan.brooks@example.com', '9876500007', '2020-02-10', 'UX Designer', 'Design', 76000.00, TRUE),
+(8, 'Ava', 'Henderson', 'ava.henderson@example.com', '9876500008', '2023-04-01', 'Marketing Specialist', 'Marketing', 64000.00, TRUE),
+(9, 'Liam', 'Stevens', 'liam.stevens@example.com', '9876500009', '2021-10-25', 'DevOps Engineer', 'IT', 95000.00, TRUE),
+(10, 'Grace', 'Mitchell', 'grace.mitchell@example.com', '9876500010', '2016-06-05', 'Executive Assistant', 'Admin', 58000.00, TRUE),
+(11, 'Noah', 'Bennett', 'noah.bennett@example.com', '9876500011', '2019-08-09', 'Business Analyst', 'Business', 74000.00, TRUE),
+(12, 'Chloe', 'Scott', 'chloe.scott@example.com', '9876500012', '2020-12-14', 'Sales Executive', 'Sales', 69000.00, TRUE),
+(13, 'Lucas', 'Nguyen', 'lucas.nguyen@example.com', '9876500013', '2015-03-20', 'Senior Developer', 'IT', 112000.00, TRUE),
+(14, 'Ella', 'Ross', 'ella.ross@example.com', '9876500014', '2022-09-11', 'Recruiter', 'Human Resources', 60000.00, TRUE),
+(15, 'James', 'Price', 'james.price@example.com', '9876500015', '2018-01-26', 'Financial Analyst', 'Finance', 83000.00, TRUE),
+(16, 'Mia', 'Foster', 'mia.foster@example.com', '9876500016', '2021-06-30', 'Project Coordinator', 'Operations', 62000.00, TRUE),
+(17, 'Henry', 'Cole', 'henry.cole@example.com', '9876500017', '2017-12-17', 'QA Engineer', 'IT', 72000.00, TRUE),
+(18, 'Zoe', 'Murphy', 'zoe.murphy@example.com', '9876500018', '2023-02-03', 'Content Writer', 'Marketing', 54000.00, TRUE),
+(19, 'Benjamin', 'Rivera', 'benjamin.rivera@example.com', '9876500019', '2016-10-08', 'Systems Administrator', 'IT', 90000.00, TRUE),
+(20, 'Lily', 'Ward', 'lily.ward@example.com', '9876500020', '2022-07-19', 'Customer Support Lead', 'Support', 58000.00, TRUE);
+
+
+create schema learning;
+use learning;
+drop schema learning;
+drop table Employees;         //To delete the table
+truncate table Employees;     //To delete all the data in table
+desc employees;
+
+
+select * from Employees;
+
+update employees set LastName='Carterss' where EmployeeID = 1;
+delete from employees where EmployeeID=2;
+alter table employees add column Initial varchar(5);
+alter table employees change column Initial Initials varchar(5);
+alter table employees drop column Initials;
+
+select * from employees where Department='Finance' and HireDate between '2017-09-18' and '2018-01-26';
+select * from employees where HireDate between '2017-09-18' and '2018-01-26';
+
+--aggregate functions--
+select sum(salary),Department from employees group by Department;
+select sum(salary) from employees;
+select max(salary) from employees;
+select min(salary) from employees;
+select sum(salary) as salaries from employees group by Department;
+select max(salary), Department from employees group by Department;
+select min(salary), Department from employees group by Department;
+select avg(salary) from employees;
+select count(EmployeeID) from employees;
+select count(*), Department from employees group by Department;
+
+select * from employees where Salary between 67000.00 and 72000.00 order by EmployeeID;
+select * from employees where Salary between 67000.00 and 72000.00 order by Salary desc;
+select * from employees where Salary between 67000.00 and 72000.00 order by Salary asc;
+
+--having clause
+select avg(salary), Department from employees group by EmployeeID having avg(salary) < 60000;
+select avg(salary), Department from employees group by Department having avg(salary) < 60000;

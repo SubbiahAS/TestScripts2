@@ -1,0 +1,144 @@
+React install commands:
+------------------------------------
+npm i -g create-react-app
+create-react-app --version
+npx create-react-app learn-react
+code .
+
+npm install
+npm start
+
+
+
+JS Topics:
+----------------------------------------
+map 
+filter
+Reduce
+
+call back fn
+arrow fn
+
+
+Channel JS:
+--------------------------------------------------------------
+Code io
+tutor joes
+Anten francis jee jo -> React
+
+
+React Concepts:
+----------------------------------------------------------
+MVC
+API
+
+Router - Navigating the page is called router
+Props - Component used to pass the data (Parent to child)
+
+usecontext - context API
+
+
+
+Short Cuts:
+-------------------------------------------------------------
+ctrl + alt + R -> To create a new function
+alt + shift + down arrow -> To copy the line of code.
+log -> console.log
+
+
+rafce -> To search the function name in snippet.
+
+
+VS Code:
+.col   -> Create a column in the Div
+shift + alt + F -> To beautify the code
+
+cd folder name --> Move to the new folder
+cd ..          --> Move back from the folder
+
+
+
+Links:
+https://chromewebstore.google.com/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en&pli=1
+https://hygraph.com/blog/routing-in-react
+https://dev.to/antdp425/react-fetch-data-from-api-with-useeffect-27le
+https://www.geeksforgeeks.org/reactjs-useparams-hook/?ref=ml_lbp
+https://medium.com/@sanae.s.soma/useparams-hook-react-router-7fab77d8bbd2
+https://dev.to/anne46/cart-functionality-in-react-with-context-api-2k2f
+https://dev.to/miracool/how-to-manage-user-authentication-with-react-js-3ic5
+https://www.npmjs.com/package/react-icons
+
+
+https://cdnjs.com/libraries/font-awesome
+
+
+GIT:
+=======================================================================
+//cmd's to setup in the local
+git config --global user.name "SubbiahAS"
+git config --global user.email "subbiahsubash141@gmail"
+
+//To clone the code in the VSCode
+git clone https://github.com/SubbiahAS/TestScripts.git
+
+//To add the file in git folder
+git add AAA.spec.js
+
+//To see the status
+git status
+
+//To commit
+git commit -m "File is added"   //--> To commit with message
+
+//To push the code into the GIT repo
+git push origin branchName
+
+//To pull the code from the GIT repository
+git pull   //--> To pull the code from same branch
+git pull origin branchName  //--> To pull the code from another branch
+
+//To check the current branch
+git branch
+
+//To check the list of branches
+git branch -a
+
+//To navigate from one branch to another
+git checkout branchName
+
+//To check the difference from main to specific branch
+git diff branchName
+
+//To merge the files from sub branch to main branch
+git merge branchName
+
+
+
+//To add the locally created new folder to git repository in local
+cd ..
+cd folder name
+
+git init
+git add .   //To add all files in the folder
+git commit -m "File is added"   //--> To commit with message
+git remote add origin https://github.com/SubbiahAS/TestScripts2.git  //Newly created repository link with cmd to link with GIT repository
+git push origin master
+     (or)
+git branch -M main     //To change the branch from master to main
+
+
+To connect the from local to GitHub:
+
+git init
+git remote add origin https://github.com/SubbiahAS/SalaryCap.git
+git remote -v
+git branch
+git branch -M main
+git push -u origin main
+
+git init
+git remote add origin https://github.com/SubbiahAS/BeBeautiful.git
+git add .
+git commit -m "Initial commit"
+git branch -M master
+git push -u origin master

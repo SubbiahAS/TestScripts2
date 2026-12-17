@@ -1,0 +1,507 @@
+npx playwright test
+    Runs the end-to-end tests.
+
+  npx playwright test --ui
+    Starts the interactive UI mode.
+
+  npx playwright test --project=chromium
+    Runs the tests only on Desktop Chrome.
+
+  npx playwright test example
+    Runs the tests in a specific file.
+
+  npx playwright test --debug
+    Runs the tests in debug mode.
+
+  npx playwright codegen
+    Auto generate tests with Codegen.
+
+
+//To install playwright:
+npm init playwright@latest
+
+//To execute
+npx playwright test
+npx playwright test --headed
+
+//To see report
+npx playwright show-report
+
+//To execute specific file
+npx playwright test HomePageTest.spec.js --headed
+
+//To execute specific browser
+npx playwright test HomePageTest.spec.js --project=chromium --headed
+
+//To Debug
+npx playwright test HomePageTest.spec.js --project=chromium --headed --debug
+
+//To see Codegen options.
+  npx playwright codegen --help
+
+//To save Codegen file automatically.
+npx playwright codegen --output tests/CodeGen1.spec.js
+
+//Auto generate device specific tests with Codegen.
+npx playwright codegen --device "iPhone 11"
+
+//To run the Trace
+npx playwright show-trace test-results\Tracing-Record-Video-chromium\trace.zip
+
+//To run the Tags
+npx playwright test Tags.spec.js --project chromium --headed --grep "sanity"
+npx playwright test Tags.spec.js --project chromium --headed --grep @sanity@reg  --> To run the test with 2 tags
+npx playwright test Tags.spec.js --project chromium --headed --grep "reg" --grep-invert "sanity"  --> To run "reg" and avoid "sanity"
+
+//To see the report through commands
+npx playwright test Reporters.spec.js --project chromium --headed --reporter=list
+npx playwright test Reporters.spec.js --project chromium --headed --reporter=line
+npx playwright test Reporters.spec.js --project chromium --headed --reporter=dot
+npx playwright test Reporters.spec.js --project chromium --headed --reporter=json
+npx playwright test Reporters.spec.js --project chromium --headed --reporter=junit
+
+//Command for Retries and Test Flakiness
+npx playwright test PomTest.spec.js --project chromium --headed --retries=1
+
+
+//Allure reports for Playwright
+=====================================================================
+//1) To Install the "allure-playwright" module
+npm i -D @playwright/test allure-playwright
+
+//2) To install allure cmd line
+Ref: https://www.npmjs.com/package/allure-commandline
+npm install -g allure-commandline --save-dev
+            (or)
+sudo npm install -g allure-commandline --save-dev
+
+//3) playwright.config.js
+  Reporter = ['allure-playwright',{outputFolder: 'my-allure-results'}]
+            (or)
+ npx playwright test --reporter=allure-playwright
+
+//4) To run the test
+npx playwright test tests/Reporters.spec.js
+
+//5) Generate Allure report
+allure generate my-allure-results -o allure-report --clean
+
+//6) Open Allure report
+allure open allure-report
+
+
+// // Types of Annotations
+===============================================================
+// only
+// skip
+// fixme  --> This also used to "SKIP" the test
+// fail
+// slow 
+
+===============================================================
+Allure:
+
+1. Install:
+npm i -D @playwright/test allure-playwright
+
+2. Install allure command line:
+npm install -g allure-commandline --save-dev
+
+3. Add this in playwright.config.js file (in reporter)
+['allure-playwright', {outputFolder: 'my-allure-results'}]
+
+4. Run the test
+
+5. Generate Allure reports:
+allure generate allure-results -o allure-report --clean
+
+6. Open Allure Report:
+allure open allure-report
+
+===============================================================
+.env
+
+1. Install Node.js
+node -v
+npm -v
+
+2. Create a Playwright Project
+mkdir playwright-project
+cd playwright-project
+npm init -y
+
+3. Install Playwright
+npm init playwright@latest
+
+4. Project Structure
+playwright-project/
+│
+├── tests/
+├── playwright.config.ts
+├── package.json
+├── node_modules/
+└── .env
+
+5. Setup .env Variables
+npm install dotenv
+
+6. Load Environment Variables
+
+import { defineConfig } from '@playwright/test';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+export default defineConfig({
+  use: {
+    baseURL: process.env.BASE_URL,
+    headless: false,
+  },
+});
+
+7. Example Test
+import { test, expect } from '@playwright/test';
+
+test('homepage test', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page).toHaveTitle(/Example/);
+});
+
+=========================================================================================
+
+Monocart Report:
+
+npm install monocart-reporter --save-dev  -> To install
+
+npx monocart show-report monocart-report/index.html -> To open the file
+
+
+reporter: [
+    ['monocart-reporter', {
+      name: "BEBE Test Execution Report",
+      outputFile: 'monocart-report/index.html',
+
+      columns: (defaultColumns) => {
+        return [
+          ...defaultColumns,
+          {
+            id: 'date',
+            name: 'Execution Date',
+            align: 'center',
+            formatter: (value) => new Date(value).toLocaleDateString()
+          },
+          {
+            id: 'timestamp',
+            name: 'Timestamp',
+            align: 'center',
+            formatter: (value) => new Date(value).toLocaleTimeString()
+          }
+        ];
+      },
+
+      summary: {
+        passed: true,
+        failed: true,
+        skipped: true,
+        flaky: true,
+        duration: true
+      },
+
+      trend: {
+        n: 10
+      }
+    }]
+  ],
+
+========================================================================================
+
+['monocart-reporter', {
+      name: 'BEBE Test Execution Report',
+      outputFile: 'reports/monocart-report/index.html',
+
+      // ── visitor: runs per test item during report generation ──────────────
+      // Monocart 2.11.2 captures console.log into test.logs[]
+      // We parse our tagged line and build the expectedResults / stepsData
+      // columns from it.
+      visitor: (testItem) => {
+        if (!Array.isArray(testItem.logs) || testItem.logs.length === 0) return;
+
+
+        // Find the tagged log line written by reportLogger.js
+        const taggedLog = testItem.logs.find(
+          log => typeof log === 'string' && log.includes('##EXPECTED_RESULTS##')
+        );
+
+
+        if (!taggedLog) return;
+
+
+        // Parse the JSON after the tag
+        try {
+          const jsonStr = taggedLog.split('##EXPECTED_RESULTS##')[1].trim();
+          const parsed = JSON.parse(jsonStr);
+          testItem.expectedResults = parsed;
+          // Reused by the Steps column too (see note below on timestamps).
+          testItem.stepsData = parsed;
+        } catch {
+          // ignore parse errors
+        }
+      },
+
+
+      columns: (defaultColumns) => {
+        const titleIdx = defaultColumns.findIndex(c => c.id === 'title');
+        const insertAt = titleIdx !== -1 ? titleIdx + 1 : defaultColumns.length;
+
+ 
+        // ──────────────────────────────────────────────────────────────────
+        // IMPORTANT: monocart-reporter serializes every `formatter` function
+        // to a string (Function.prototype.toString) and re-evaluates it in
+        // the browser to render the report. That means a formatter can NEVER
+        // reference anything from an outer closure (helper functions,
+        // constants defined above, etc.) — those references simply don't
+        // exist anymore once the function is re-created in the browser.
+        //
+        // This was the root cause of colors not showing: `statusBadge` and
+        // `STATUS_PALETTE` were declared outside the formatter and then
+        // assigned (`col.formatter = statusBadge`). Every formatter below is
+        // now 100% self-contained — no outside references at all.
+        // ──────────────────────────────────────────────────────────────────
+
+        // Steps column: colored PASS/FAIL/SKIP badge + message + timestamp,
+        // one row per step, styled like the Extent report.
+        const stepsCol = {
+          id: 'stepsData',
+          name: 'Steps',
+          width: 480,
+          align: 'left',
+
+          formatter: (value) => {
+            if (!value) return '';
+
+            let items = [];
+            if (typeof value === 'string') {
+              try { items = JSON.parse(value); } catch { return value; }
+            } else if (Array.isArray(value)) {
+              items = value;
+            }
+
+
+            if (!items.length) return '';
+
+            const rows = items.map((e) => {
+              const status = (e.status || 'N/A').toUpperCase();
+              const palette = {
+                PASS: { bg: '#d4edda', color: '#155724', border: '#c3e6cb' },
+                FAIL: { bg: '#f8d7da', color: '#721c24', border: '#f5c6cb' },
+                SKIP: { bg: '#fff3cd', color: '#856404', border: '#ffeeba' },
+                'N/A': { bg: '#e9ecef', color: '#495057', border: '#dee2e6' },
+              };
+              const s = palette[status] || palette['N/A'];
+
+              // Timestamp: prefer an explicit per-step timestamp if present
+              // (added via reportLogger.js / testReporter.js), otherwise
+              // fall back to the test's start time so the column still
+              // renders something meaningful.
+              let timeLabel = '';
+              const rawTime = e.timestamp || e.time;
+              if (rawTime) {
+                const d = new Date(rawTime);
+                if (!isNaN(d.getTime())) {
+                  timeLabel = d.toLocaleTimeString('en-US', { hour12: false }) +
+                    '.' + String(d.getMilliseconds()).padStart(3, '0');
+                }
+              }
+
+              return `<div style="display:flex;align-items:flex-start;gap:8px;` +
+                `padding:5px 2px;border-bottom:1px solid #f0f0f0;` +
+                `font-size:12px;line-height:1.5;">` +
+                `<span style="background:${s.bg};color:${s.color};` +
+                `border:1px solid ${s.border};font-weight:700;font-size:10px;` +
+                `padding:2px 6px;border-radius:4px;white-space:nowrap;` +
+                `min-width:36px;text-align:center;margin-top:2px;flex-shrink:0;">${status}</span>` +
+                (timeLabel
+                  ? `<span style="color:#888;font-size:10px;white-space:nowrap;` +
+                    `margin-top:3px;flex-shrink:0;font-family:monospace;">${timeLabel}</span>`
+                  : '') +
+                `<span style="color:#333;">${e.point || ''}</span></div>`;
+            }).join('');
+
+            return `<div style="padding:2px 0;">${rows}</div>`;
+          },
+        };
+
+
+        const expectedResultsCol = {
+          id:    'expectedResults',
+          name:  'Expected Results',
+          width: 480,
+          align: 'left',
+
+          formatter: (value) => {
+            if (!value) return '';
+
+            let items = [];
+            if (typeof value === 'string') {
+              try { items = JSON.parse(value); } catch { return value; }
+            } else if (Array.isArray(value)) {
+              items = value;
+            }
+
+ 
+            if (!items.length) return '';
+
+ 
+            const rows = items.map(e => {
+              const status = (e.status || 'N/A').toUpperCase();
+              const palette = {
+                PASS: { bg: '#d4edda', color: '#155724', border: '#c3e6cb' },
+                FAIL: { bg: '#f8d7da', color: '#721c24', border: '#f5c6cb' },
+                SKIP: { bg: '#fff3cd', color: '#856404', border: '#ffeeba' },
+                'N/A': { bg: '#e9ecef', color: '#495057', border: '#dee2e6' },
+              };
+              const s = palette[status] || palette['N/A'];
+              return `<div style="display:flex;align-items:flex-start;gap:8px;` +
+                `padding:5px 2px;border-bottom:1px solid #f0f0f0;` +
+                `font-size:12px;line-height:1.5;">` +
+                `<span style="background:${s.bg};color:${s.color};` +
+                `border:1px solid ${s.border};font-weight:700;font-size:10px;` +
+                `padding:2px 6px;border-radius:4px;white-space:nowrap;` +
+                `min-width:36px;text-align:center;margin-top:2px;flex-shrink:0;">${status}</span>` +
+                `<span style="color:#333;">${e.point || ''}</span></div>`;
+            }).join('');
+
+
+            return `<div style="padding:2px 0;">${rows}</div>`;
+          },
+        };
+
+
+        const cols = [...defaultColumns];
+        cols.splice(insertAt, 0, stepsCol, expectedResultsCol);
+
+
+        // Apply the same green/red/yellow/gray badge styling to the
+        // built-in Status, Expected, and Outcome columns. Each formatter is
+        // fully self-contained (see note above) — no shared helper function.
+        ['status', 'expectedStatus', 'outcome'].forEach((colId) => {
+          const col = cols.find(c => c.id === colId);
+          if (col) {
+            col.formatter = (value) => {
+              if (!value) return '';
+              const key = String(value).toUpperCase();
+              const palette = {
+                PASSED:      { bg: '#d4edda', color: '#155724', border: '#c3e6cb', label: 'PASS' },
+                EXPECTED:    { bg: '#d4edda', color: '#155724', border: '#c3e6cb', label: 'PASS' },
+                FAILED:      { bg: '#f8d7da', color: '#721c24', border: '#f5c6cb', label: 'FAIL' },
+                UNEXPECTED:  { bg: '#f8d7da', color: '#721c24', border: '#f5c6cb', label: 'FAIL' },
+                TIMEDOUT:    { bg: '#f8d7da', color: '#721c24', border: '#f5c6cb', label: 'FAIL' },
+                INTERRUPTED: { bg: '#f8d7da', color: '#721c24', border: '#f5c6cb', label: 'FAIL' },
+                FLAKY:       { bg: '#fff3cd', color: '#856404', border: '#ffeeba', label: 'FLAKY' },
+                SKIPPED:     { bg: '#e9ecef', color: '#495057', border: '#dee2e6', label: 'SKIP' },
+              };
+              const s = palette[key] || { bg: '#e9ecef', color: '#495057', border: '#dee2e6', label: key };
+              return `<span style="display:inline-block;background:${s.bg};color:${s.color};` +
+                `border:1px solid ${s.border};font-weight:700;font-size:11px;` +
+                `padding:3px 10px;border-radius:4px;white-space:nowrap;">${s.label}</span>`;
+            };
+          }
+        });
+
+        return cols;
+      },
+
+      summary: {
+        passed:   true,
+        failed:   true,
+        skipped:  true,
+        flaky:    true,
+        duration: true,
+      },
+
+
+      trend: { n: 10 },
+    }],
+
+=================================================================================================================================
+
+
+GIT:
+=======================================================================
+//cmd's to setup in the local
+git config --global user.name "SubbiahAS"
+git config --global user.email "subbiahsubash141@gmail"
+
+//To clone the code in the VSCode
+git clone https://github.com/SubbiahAS/TestScripts.git
+
+//To add the file in git folder
+git add AAA.spec.js
+
+//To see the status
+git status
+
+//To commit
+git commit -m "File is added"   //--> To commit with message
+
+//To push the code into the GIT repo
+git push origin branchName
+
+//To pull the code from the GIT repository
+git pull   //--> To pull the code from same branch
+git pull origin branchName  //--> To pull the code from another branch
+
+//To check the current branch
+git branch
+
+//To check the list of branches
+git branch -a
+
+//To navigate from one branch to another
+git checkout branchName
+
+//To check the difference from main to specific branch
+git diff branchName
+
+//To merge the files from sub branch to main branch
+git merge branchName
+
+
+
+//To add the locally created new folder to git repository in local
+cd ..
+cd folder name
+
+git init
+git add .   //To add all files in the folder
+git commit -m "File is added"   //--> To commit with message
+git remote add origin https://github.com/SubbiahAS/TestScripts2.git  //Newly created repository link with cmd to link with GIT repository
+git push origin master
+     (or)
+git branch -M main     //To change the branch from master to main
+
+
+To connect the from local to GitHub:
+
+git init
+git remote add origin https://github.com/SubbiahAS/SalaryCap.git
+git remote -v
+git branch
+git branch -M main
+git push -u origin main
+
+git init
+git remote add origin https://github.com/SubbiahAS/BeBeautiful.git
+git add .
+git commit -m "Initial commit"
+git branch -M master
+git push -u origin master
+
+=======================================================================================
+
+To create the own API
+
+npm install -g json-server  --> Install this in cmd
+json-server fileName.json  --> Run this cmd to run the API
+

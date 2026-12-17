@@ -1,0 +1,603 @@
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+pm.test("Verify status code using Expect",function(){
+    pm.expect(pm.response.code).to.eql(200)
+})
+
+pm.test("Assert status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+pm.test("Assert OK using Expect", ()=> {
+    pm.expect(pm.response.status).to.equal("OK")
+})
+
+pm.test("Assert baseSym name is SAIL", () => {
+    var jsonResponse = pm.response.json()
+    pm.expect(jsonResponse[2].baseSym).to.eql("SAIL")
+})
+
+// pm.test("Assert 'baseSym' property has value 'SAIL'", () => {
+//     var jsonResponse = pm.response.json()
+//     pm.expect(jsonResponse.data.message).to.eql("SAIL")
+// })
+
+pm.test("Assert 'baseSym' property has value 'SAIL'", () => {
+var jsonRes = pm.response.json();
+    pm.expect(jsonRes.data.instrument).to.eql("OPTSTK");
+})
+
+pm.test("Check if 'success' is present in the response", ()=> {
+    pm.expect(pm.response.text()).to.include("success")
+})
+
+//Create Watchlist:
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+// pm.test("Verify status code using Expect",function(){
+//     pm.expect(pm.response.code).to.eql(200)
+// })
+
+pm.test("Verify status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+// pm.test("Assert OK using Expect", ()=> {
+//     pm.expect(pm.response.status).to.equal("OK")
+// })
+
+pm.test("Check if 'success' is present in the response", ()=> {
+    pm.expect(pm.response.text()).to.include("success")
+})
+
+pm.test("Response time is less than 200ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(200);
+});
+
+// Parse the response
+var jsonResponse = pm.response.json();
+
+// Test Case 1: Watchlist created successfully
+pm.test("Watchlist created successfully", () => {
+    // Check if the infoID is not EW003 or EW004 (indicating success)
+    pm.expect(jsonResponse.infoID).to.not.be.oneOf(["EW003", "EW004"]);
+    // Check if the infoMsg indicates success
+    pm.expect(jsonResponse.infoMsg).to.eql("Success");
+});
+
+// Test Case 2: Max number of watchlists reached
+pm.test("Max number of watchlists reached", () => {
+    if (jsonResponse.infoID === "EW004") {
+        // Validate the infoID and infoMsg
+        pm.expect(jsonResponse.infoID).to.eql("EW004");
+        pm.expect(jsonResponse.infoMsg).to.eql("Max number of watchlist reached, Delete an existing list to create a new one");
+    }
+});
+
+// Test Case 3: Watchlist name already exists
+pm.test("Watchlist name already exists", () => {
+    if (jsonResponse.infoID === "EW003") {
+        // Validate the infoID and infoMsg
+        pm.expect(jsonResponse.infoID).to.eql("EW003");
+        pm.expect(jsonResponse.infoMsg).to.eql(" Watchlist name already Exists.");
+    }
+});
+
+// General Validation
+pm.test("Validate response structure", () => {
+    // Check for required keys in the response
+    pm.expect(jsonResponse).to.have.property("infoID");
+    pm.expect(jsonResponse).to.have.property("infoMsg");
+    pm.expect(jsonResponse).to.have.property("data").that.is.an("object");
+    pm.expect(jsonResponse).to.have.property("timestamp").that.is.a("number");
+});
+
+//Rename Watchlist:
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+// pm.test("Verify status code using Expect",function(){
+//     pm.expect(pm.response.code).to.eql(200)
+// })
+
+pm.test("Verify status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+// pm.test("Assert OK using Expect", ()=> {
+//     pm.expect(pm.response.status).to.equal("OK")
+// })
+
+pm.test("Check if 'success' is present in the response", ()=> {
+    pm.expect(pm.response.text()).to.include("success")
+})
+
+// Parse the response
+var jsonResponse = pm.response.json();
+
+// Test Case 1: Watchlist Renamed Successfully
+pm.test("Watchlist Renamed Successfully", () => {
+    // Ensure infoID does not indicate an error
+    pm.expect(jsonResponse.infoID).to.not.be.oneOf(["EW001", "EW003"]);
+    // Check if infoMsg indicates success
+    pm.expect(jsonResponse.infoMsg).to.eql("Success");
+});
+
+// Test Case 2: Watchlist Not Found for the Specified User and ID
+pm.test("Watchlist Not Found for the Specified User and ID", () => {
+    if (jsonResponse.infoID === "EW001") {
+        // Validate infoID and infoMsg
+        pm.expect(jsonResponse.infoID).to.eql("EW001");
+        pm.expect(jsonResponse.infoMsg).to.eql("Watchlist not found for the specified user and ID.");
+    }
+});
+
+// Test Case 3: Watchlist Name Already Exists
+pm.test("Watchlist Name Already Exists", () => {
+    if (jsonResponse.infoID === "EW003") {
+        // Validate infoID and infoMsg
+        pm.expect(jsonResponse.infoID).to.eql("EW003");
+        pm.expect(jsonResponse.infoMsg).to.eql(" Watchlist name already Exists.");
+    }
+});
+
+// General Validation
+pm.test("Validate response structure", () => {
+    // Check for required keys in the response
+    pm.expect(jsonResponse).to.have.property("infoID");
+    pm.expect(jsonResponse).to.have.property("infoMsg");
+    pm.expect(jsonResponse).to.have.property("data").that.is.an("object");
+    pm.expect(jsonResponse).to.have.property("timestamp").that.is.a("number");
+});
+
+
+//Add Symbols:
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+// pm.test("Verify status code using Expect",function(){
+//     pm.expect(pm.response.code).to.eql(200)
+// })
+
+pm.test("Verify status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+// pm.test("Assert OK using Expect", ()=> {
+//     pm.expect(pm.response.status).to.equal("OK")
+// })
+
+pm.test("Check if 'success' is present in the response", ()=> {
+    pm.expect(pm.response.text()).to.include("success")
+})
+
+// Parse the API response
+var jsonResponse = pm.response.json();
+
+// Test Case 1: Symbol(s) Added Successfully
+pm.test("Symbol(s) Added Successfully", () => {
+    pm.expect(jsonResponse.infoID).to.eql("0", "Expected infoID to be '0' for success");
+    pm.expect(jsonResponse.infoMsg).to.eql("success", "Expected infoMsg to indicate success");
+    pm.expect(jsonResponse.data).to.have.property("message", "Symbol(s) added successfully");
+});
+
+// Test Case 2: Watchlist Not Found for the Specified User and ID
+pm.test("Watchlist Not Found for the Specified User and ID", () => {
+    pm.expect(jsonResponse.infoID).to.eql("EW001", "Expected infoID to be 'EW001' for watchlist not found");
+    pm.expect(jsonResponse.infoMsg).to.eql("Watchlist not found for the specified user and ID.");
+    pm.expect(jsonResponse.data).to.be.an("object").that.is.empty;
+});
+
+// General Response Validation
+pm.test("Validate Response Structure", () => {
+    pm.expect(jsonResponse).to.have.property("infoID");
+    pm.expect(jsonResponse).to.have.property("infoMsg");
+    pm.expect(jsonResponse).to.have.property("data").that.is.an("object");
+    pm.expect(jsonResponse).to.have.property("timestamp").that.is.a("number");
+});
+
+
+//Rearrange Symbols:
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+// pm.test("Verify status code using Expect",function(){
+//     pm.expect(pm.response.code).to.eql(200)
+// })
+
+pm.test("Verify status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+// pm.test("Assert OK using Expect", ()=> {
+//     pm.expect(pm.response.status).to.equal("OK")
+// })
+
+pm.test("Check if 'success' is present in the response", ()=> {
+    pm.expect(pm.response.text()).to.include("success")
+})
+
+
+// Parse the API response
+var jsonResponse = pm.response.json();
+
+// Test Case 1: Symbols Rearranged Successfully
+pm.test("Symbols Rearranged Successfully", () => {
+    // Validate success infoID and infoMsg
+    pm.expect(jsonResponse.infoID).to.eql("0", "Expected infoID to be '0' for success");
+    pm.expect(jsonResponse.infoMsg).to.eql("success", "Expected infoMsg to indicate success");
+    // Validate the success message in the data object
+    pm.expect(jsonResponse.data).to.have.property("message", "Symbols rearranged successfully");
+});
+
+// Test Case 2: Watchlist Not Found for the Specified User and ID
+pm.test("Watchlist Not Found for the Specified User and ID", () => {
+    if (jsonResponse.infoID === "EW001") {
+        // Validate error infoID and infoMsg
+        pm.expect(jsonResponse.infoID).to.eql("EW001");
+        pm.expect(jsonResponse.infoMsg).to.eql("Watchlist not found for the specified user and ID.");
+        // Ensure the data object is empty
+        pm.expect(jsonResponse.data).to.be.an("object").that.is.empty;
+    }
+});
+
+// General Response Validation
+pm.test("Validate Response Structure", () => {
+    // Check for essential keys in the response
+    pm.expect(jsonResponse).to.have.property("infoID");
+    pm.expect(jsonResponse).to.have.property("infoMsg");
+    pm.expect(jsonResponse).to.have.property("data").that.is.an("object");
+    pm.expect(jsonResponse).to.have.property("timestamp").that.is.a("number");
+});
+
+
+//Remove Symbols:
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+// pm.test("Verify status code using Expect",function(){
+//     pm.expect(pm.response.code).to.eql(200)
+// })
+
+pm.test("Verify status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+// pm.test("Assert OK using Expect", ()=> {
+//     pm.expect(pm.response.status).to.equal("OK")
+// })
+
+pm.test("Check if 'success' is present in the response", ()=> {
+    pm.expect(pm.response.text()).to.include("success")
+})
+
+// Parse the API response
+var jsonResponse = pm.response.json();
+
+// Test Case 1: Symbols Deleted Successfully
+pm.test("Symbols Deleted Successfully", () => {
+    pm.expect(jsonResponse.infoID).to.eql("0", "Expected infoID to be '0' for success");
+    pm.expect(jsonResponse.infoMsg).to.eql("success", "Expected infoMsg to indicate success");
+    pm.expect(jsonResponse.data).to.have.property("message", "Symbol(s) deleted successfully");
+});
+
+// Test Case 2: Watchlist Not Found for the Specified User and ID
+pm.test("Watchlist Not Found for the Specified User and ID", () => {
+    pm.expect(jsonResponse.infoID).to.eql("EW001", "Expected infoID to be 'EW001' for watchlist not found");
+    pm.expect(jsonResponse.infoMsg).to.eql("Watchlist not found for the specified user and ID.");
+    pm.expect(jsonResponse.data).to.be.an("object").that.is.empty;
+});
+
+// General Validation to Ensure Exclusive Scenarios
+pm.test("Exclusive Scenario Validation", () => {
+    let validInfoIDs = ["0", "EW001"];
+    pm.expect(validInfoIDs).to.include(jsonResponse.infoID, "infoID should be either '0' or 'EW001'");
+    // Ensure that both scenarios are mutually exclusive
+    if (jsonResponse.infoID === "0") {
+        pm.expect(jsonResponse.infoID).not.to.eql("EW001", "Response should not match 'Watchlist Not Found' scenario");
+    } else if (jsonResponse.infoID === "EW001") {
+        pm.expect(jsonResponse.infoID).not.to.eql("0", "Response should not match 'Symbols Deleted Successfully' scenario");
+    }
+});
+
+// General Response Structure Validation
+pm.test("Validate Response Structure", () => {
+    pm.expect(jsonResponse).to.have.property("infoID").that.is.a("string");
+    pm.expect(jsonResponse).to.have.property("infoMsg").that.is.a("string");
+    pm.expect(jsonResponse).to.have.property("data").that.is.an("object");
+    pm.expect(jsonResponse).to.have.property("timestamp").that.is.a("number");
+});
+
+
+//Delete Watchlist:
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+// pm.test("Verify status code using Expect",function(){
+//     pm.expect(pm.response.code).to.eql(200)
+// })
+
+pm.test("Assert status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+// pm.test("Assert OK using Expect", ()=> {
+//     pm.expect(pm.response.status).to.equal("OK")
+// })
+
+pm.test("Check if 'success' is present in the response", ()=> {
+    pm.expect(pm.response.text()).to.include("success")
+})
+
+// Parse the response
+var jsonResponse = pm.response.json();
+
+// Test Case 1: Watchlist Deleted Successfully
+pm.test("Watchlist Deleted Successfully", () => {
+    pm.expect(jsonResponse.infoID).to.eql("0", "Expected infoID to be '0' for success");
+    pm.expect(jsonResponse.infoMsg).to.eql("success", "Expected infoMsg to indicate success");
+    pm.expect(jsonResponse.data).to.have.property("message");
+    pm.expect(jsonResponse.data.message).to.match(/Watchlist .* deleted successfully/);
+});
+
+// Test Case 2: Watchlist Not Found for the Specified User and ID
+pm.test("Watchlist Not Found for the Specified User and ID", () => {
+    pm.expect(jsonResponse.infoID).to.eql("EW001", "Expected infoID to be 'EW001' for watchlist not found");
+    pm.expect(jsonResponse.infoMsg).to.eql("Watchlist not found for the specified user and ID.");
+    pm.expect(jsonResponse.data).to.be.an("object").that.is.empty;
+});
+
+// Exclusive Scenario Validation
+pm.test("Exclusive Scenario Validation", () => {
+    let validInfoIDs = ["0", "EW001"];
+    pm.expect(validInfoIDs).to.include(jsonResponse.infoID, "infoID should be either '0' or 'EW001'");
+
+    // Ensure that scenarios are mutually exclusive
+    if (jsonResponse.infoID === "0") {
+        pm.expect(jsonResponse.infoID).not.to.eql("EW001", "Response should not match 'Watchlist Not Found' scenario");
+    } else if (jsonResponse.infoID === "EW001") {
+        pm.expect(jsonResponse.infoID).not.to.eql("0", "Response should not match 'Watchlist Deleted Successfully' scenario");
+    }
+});
+
+// General Validation
+pm.test("Validate response structure", () => {
+    // Check for required keys in the response
+    pm.expect(jsonResponse).to.have.property("infoID");
+    pm.expect(jsonResponse).to.have.property("infoMsg");
+    pm.expect(jsonResponse).to.have.property("data").that.is.an("object");
+    pm.expect(jsonResponse).to.have.property("timestamp").that.is.a("number");
+});
+
+//Get All Watchlist:
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+// pm.test("Verify status code using Expect",function(){
+//     pm.expect(pm.response.code).to.eql(200)
+// })
+
+pm.test("Assert status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+// pm.test("Assert OK using Expect", ()=> {
+//     pm.expect(pm.response.status).to.equal("OK")
+// })
+
+// pm.test("Assert baseSym name is SAIL", () => {
+//     var jsonResponse = pm.response.json()
+//     pm.expect(jsonResponse[2].baseSym).to.eql("SAIL")
+// })
+
+// pm.test("Assert 'baseSym' property has value 'SAIL'", () => {
+//     var jsonResponse = pm.response.json()
+//     pm.expect(jsonResponse.data.message).to.eql("SAIL")
+// })
+
+// pm.test("Assert 'baseSym' property has value 'SAIL'", () => {
+// var jsonRes = pm.response.json();
+//     pm.expect(jsonRes.data.instrument).to.eql("OPTSTK");
+// })
+
+pm.test("Check if 'success' is present in the response", ()=> {
+    pm.expect(pm.response.text()).to.include("success")
+})
+
+
+//Last Viewed symbol:
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+// pm.test("Verify status code using Expect",function(){
+//     pm.expect(pm.response.code).to.eql(200)
+// })
+
+pm.test("Assert status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+// pm.test("Assert OK using Expect", ()=> {
+//     pm.expect(pm.response.status).to.equal("OK")
+// })
+
+// pm.test("Check if 'success' is present in the response", ()=> {
+//     pm.expect(pm.response.text()).to.include("success")
+// })
+
+// Parse the response
+var jsonResponse = pm.response.json();
+
+// Test Case 1: Symbols Last Viewed Successfully
+pm.test("Symbols Last Viewed Successfully", () => {
+    pm.expect(jsonResponse.infoID).to.eql("0", "Expected infoID to be '0' for success");
+    pm.expect(jsonResponse.infoMsg).to.eql("success", "Expected infoMsg to indicate success");
+    pm.expect(jsonResponse.data).to.have.property("message");
+    pm.expect(jsonResponse.data.message).to.eql("Symbol(s) Viewed successfully", "Expected success message in the data object");
+});
+
+// Test Case 2: User ID Not Found
+pm.test("User ID Not Found", () => {
+    pm.expect(jsonResponse.infoID).to.eql("RTM001", "Expected infoID to be 'RTM001' for user ID not found");
+    pm.expect(jsonResponse.infoMsg).to.eql("User Id not found", "Expected infoMsg to indicate user ID not found");
+    pm.expect(jsonResponse).to.not.have.property("data", "Expected no data object for this error response");
+});
+
+// Exclusive Scenario Validation
+pm.test("Exclusive Scenario Validation", () => {
+    let validInfoIDs = ["0", "RTM001"];
+    pm.expect(validInfoIDs).to.include(jsonResponse.infoID, "infoID should be either '0' or 'RTM001'");
+
+    // Ensure only one scenario passes
+    if (jsonResponse.infoID === "0") {
+        pm.expect(jsonResponse.infoID).not.to.eql("RTM001", "Response should not match 'User ID Not Found' scenario");
+    } else if (jsonResponse.infoID === "RTM001") {
+        pm.expect(jsonResponse.infoID).not.to.eql("0", "Response should not match 'Symbols Last Viewed Successfully' scenario");
+    }
+});
+
+// General Validation
+pm.test("Validate Response Structure", () => {
+    // Ensure response has the required keys
+    pm.expect(jsonResponse).to.have.property("infoID");
+    pm.expect(jsonResponse).to.have.property("infoMsg");
+    pm.expect(jsonResponse).to.have.property("timestamp").that.is.a("number");
+
+    // Validate 'data' object only for success response
+    if (jsonResponse.infoID === "0") {
+        pm.expect(jsonResponse).to.have.property("data").that.is.an("object");
+    } else {
+        pm.expect(jsonResponse).to.not.have.property("data");
+    }
+});
+
+//Last View symbol List:
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+// pm.test("Verify status code using Expect",function(){
+//     pm.expect(pm.response.code).to.eql(200)
+// })
+
+pm.test("Assert status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+// pm.test("Assert OK using Expect", ()=> {
+//     pm.expect(pm.response.status).to.equal("OK")
+// })
+
+pm.test("Check if 'success' is present in the response", ()=> {
+    pm.expect(pm.response.text()).to.include("success")
+})
+
+// Parse the response
+var jsonResponse = pm.response.json();
+
+// Test Case 1: Symbols Last Viewed Successfully
+pm.test("Symbols Last Viewed Successfully", () => {
+    if (jsonResponse.infoID === "0") {
+        // Validate the success infoID and infoMsg
+        pm.expect(jsonResponse.infoID).to.eql("0", "Expected infoID to be '0' for success");
+        pm.expect(jsonResponse.infoMsg).to.eql("success", "Expected infoMsg to indicate success");
+        // Validate the message in the data object
+        pm.expect(jsonResponse.data).to.have.property("message");
+        pm.expect(jsonResponse.data.message).to.eql("Symbol(s) Fetched successfully", "Expected success message in the data object");
+    } else {
+        pm.expect.fail("Expected response for 'Symbols Last Viewed Successfully', but got a different scenario.");
+    }
+});
+
+// Test Case 2: Unable to Fetch Details
+pm.test("Unable to Fetch Details", () => {
+    if (jsonResponse.infoID === "RTM001" && jsonResponse.infoMsg === "Unable to fetch details") {
+        // Validate the error infoID and infoMsg
+        pm.expect(jsonResponse.infoID).to.eql("RTM001", "Expected infoID to be 'RTM001' for error");
+        pm.expect(jsonResponse.infoMsg).to.eql("Unable to fetch details", "Expected infoMsg to indicate fetch failure");
+        // Ensure no unexpected data property
+        pm.expect(jsonResponse).to.not.have.property("data", "Expected no data object for this error response");
+    } else {
+        pm.expect.fail("Expected response for 'Unable to Fetch Details', but got a different scenario.");
+    }
+});
+
+// Test Case 3: User ID Not Found
+pm.test("User ID Not Found", () => {
+    if (jsonResponse.infoID === "RTM001" && jsonResponse.infoMsg === "User Id not found") {
+        // Validate the error infoID and infoMsg
+        pm.expect(jsonResponse.infoID).to.eql("RTM001", "Expected infoID to be 'RTM001' for user ID not found");
+        pm.expect(jsonResponse.infoMsg).to.eql("User Id not found", "Expected infoMsg to indicate user ID not found");
+        // Ensure no unexpected data property
+        pm.expect(jsonResponse).to.not.have.property("data", "Expected no data object for this error response");
+    } else {
+        pm.expect.fail("Expected response for 'User ID Not Found', but got a different scenario.");
+    }
+});
+
+// Exclusive Scenario Validation
+pm.test("Exclusive Scenario Validation", () => {
+    let validInfoIDs = ["0", "RTM001"];
+    pm.expect(validInfoIDs).to.include(jsonResponse.infoID, "infoID should be either '0' or 'RTM001'");
+
+    // Ensure only one scenario passes
+    if (jsonResponse.infoID === "0") {
+        pm.expect(jsonResponse.infoMsg).to.eql("success", "Expected success response");
+        pm.expect(jsonResponse.infoID).not.to.eql("RTM001", "Response should not match 'Unable to Fetch Details' or 'User ID Not Found' scenarios");
+    } else if (jsonResponse.infoID === "RTM001") {
+        let errorMessages = ["Unable to fetch details", "User Id not found"];
+        pm.expect(errorMessages).to.include(jsonResponse.infoMsg, "Expected a valid error message for 'RTM001'");
+        pm.expect(jsonResponse.infoID).not.to.eql("0", "Response should not match 'Symbols Last Viewed Successfully' scenario");
+    } else {
+        pm.expect.fail("Unexpected scenario encountered in Exclusive Scenario Validation.");
+    }
+});
+
+// General Validation
+pm.test("Validate Response Structure", () => {
+    // Ensure response has the required keys
+    pm.expect(jsonResponse).to.have.property("infoID");
+    pm.expect(jsonResponse).to.have.property("infoMsg");
+    pm.expect(jsonResponse).to.have.property("timestamp").that.is.a("number");
+
+    // Validate 'data' object only for success response
+    if (jsonResponse.infoID === "0") {
+        pm.expect(jsonResponse).to.have.property("data").that.is.an("object");
+    } else {
+        pm.expect(jsonResponse).to.not.have.property("data");
+    }
+});
+
+
+//Search List:
+pm.test("Verify status code 200",function(){
+    pm.response.to.have.status(200)
+})
+
+// pm.test("Verify status code using Expect",function(){
+//     pm.expect(pm.response.code).to.eql(200)
+// })
+
+pm.test("Assert status message OK", ()=> {
+    pm.response.to.have.status("OK")
+})
+
+// pm.test("Assert OK using Expect", ()=> {
+//     pm.expect(pm.response.status).to.equal("OK")
+// })
+
+// pm.test("Check if 'success' is present in the response", ()=> {
+//     pm.expect(pm.response.text()).to.include("success")
+// })
+
